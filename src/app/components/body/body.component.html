@@ -1,0 +1,107 @@
+<div class="row">
+  <div class="col">
+    <h1>*ngIf</h1>
+    <hr />
+    <div *ngIf="mostrar" class="card text-white bg-primary mb-3" style="width: 100%;">
+      <div class="card-body">
+        <h5 class="card-title">{{frase.autor}}</h5>
+        <p class="card-text">{{frase.mensaje}}</p>
+      </div>
+    </div>
+
+    <button (click)="mostrar=!mostrar" class="btn btn-outline-primary btn-block">
+      Mostrar/Ocultar
+    </button>
+  </div>
+
+  <div class="col">
+    <h1>*ngFor</h1>
+    <hr />
+
+    <ul class="list-group">
+      <li *ngFor="let personaje of personajes; let numeroLinea = index" class="list-group-item">{{ numeroLinea + 1 }} - {{ personaje }}</li>
+    </ul>
+  </div>
+
+  <div class="col">
+    <h1>Lista Numeros Pares</h1>
+    <hr/>
+
+    <ul class="list-group">
+      <li *ngFor="let numero of getNumeroPares()" class="list-group-item">{{numero}}</li>
+    </ul>
+  </div>
+  <br/><br>
+
+  <!-- BUSCADOR -->
+  <div class="row mb-5">
+    <div class="col">
+      <input #termino type="text" (keyup.enter)="buscar(termino.value)" class="form-control" placeholder="Buscar superhéroe..." />
+      <button class="btn btn-outline-success my-2 my-sm-0" type="button" (click)="buscar(termino.value)">Buscar</button>
+      <button class="btn btn-outline-success" (click)="cambiarVisualizado()"><i [ngClass]="{ 'fas fa-eye': pulsado, 'far fa-eye-slash': !pulsado}"></i></button>
+    </div>
+  </div>
+
+  <!-- ELEMENTOS RESULTANTES DEL BUSCADOR -->
+  <div *ngIf="buscado">
+
+    <div *ngIf="resultado!=null" 
+        class="alert" 
+        [ngClass]="{ 'alert-primary': resultado.length > 0, 'alert-danger': resultado.length === 0 }"
+        [ngStyle]="{ 'color': textColor, 'font-size': fontSize + 'px' }">
+      {{ resultado.length > 0 ? 'Estás de suerte, sí que lo tenemos: ' + resultado : 'Lo siento, no está ese superhéroe' }}
+    </div>
+
+    <!-- CUANDO LO ENCUENTRO ASIGNO SU EMOTICONO -->
+    <span *ngIf="resultado.length > 0">
+      <i [ngClass]="{
+        'fa-solid fa-spider':         termino.value.toLowerCase() === 'spiderman',
+        'fa-brands fa-optin-monster': termino.value.toLowerCase() === 'venom',
+        'fa-solid fa-fish':           termino.value.toLowerCase() === 'dr octopus'
+      }"></i>
+    </span>
+
+    <!-- Esto pasa cuando no lo encuentro -->
+    <i *ngIf="resultado.length === 0" class="fa-regular fa-face-sad-tear"></i>
+  </div>
+
+  <div class ="row mb-5">
+    <div class="col">
+      Directivas personalizadas!
+    </div>
+  </div>
+  <div class ="row mb-5">
+    <div class="col">
+      <h1>Directivas Estructurales!</h1>
+      <hr/>
+      <div *appRepetir="5">Directiva!</div>
+      <hr/>
+      <div *appRol="userRol; usuario: 'admin'">
+        Solo visible para administradores
+      </div>
+      <div *appRol="userRol; usuario: ['admin', 'responsable']">
+        Solo visible para responsables (y administradores)
+      </div>
+      <div *appRol="userRol; usuario: 'cliente'">
+        Solo visible para clientes
+      </div>
+
+    </div>
+    <div class="col">
+      <h1>Directivas de Atributo</h1>
+      <hr/>
+      <p appHighlight>¡Si te colocas encima, me subrayo gracias a una directiva personalizada!</p>
+    
+      <p appHighlight>¡Si te colocas encima, me subrayo gracias a una directiva personalizada!</p>
+      <hr/>
+      <button appInactividad>
+        Púlsame (cuenta atrás 5000ms)
+      </button>
+  
+      <button appInactividad [cuentaAtras]="500">
+        Púlsame (cuenta atrás 500ms)
+      </button>
+    </div>
+  </div>
+
+</div>

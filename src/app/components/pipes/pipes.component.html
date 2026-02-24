@@ -1,0 +1,208 @@
+<h1 class="mt-3 p-1">Pipes <small>Angular</small></h1>
+<hr />
+<div class="row">
+  <div class="col">
+    <table class="table">
+      <thead class="thead-dark">
+        <tr>
+          <th>Variable</th>
+          <th>Pipe</th>
+          <th>Definicion</th>
+          <th>Salida</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>{{autor}}</td>
+          <td>Uppercase-Pipe</td>
+          <td>Pone todas las letras en mayusculas</td>
+          <td>{{autor | uppercase}}</td>
+        </tr>
+        <tr>
+          <td>{{autor}}</td>
+          <td>Lowercase-Pipe</td>
+          <td>Pone todas las letras en minusculas</td>
+          <td>{{autor | lowercase}}</td>
+        </tr>
+        <tr>
+          <td>{{autor}}</td>
+          <td>Titlecase-Pipe</td>
+          <td>Pone la primera letra de cada palabra en mayusculas</td>
+          <td>{{autor | titlecase}}</td>
+        </tr>
+        <tr>
+          <td>{{genero}}</td>
+          <td>Internalizacion-Pipe</td>
+          <td>Se usa para personalizar mensajes, en funcion del valor (usuario, genero...) adaptamos el mensaje que el cliente ve</td>
+          <td>{{ genero | i18nSelect: mensajeGenero}}</td>
+        </tr>
+        <tr>
+          <td>{{estado}}</td>
+          <td>i18nSelect-Pipe</td>
+          <td> Se le pasa un valor (string) y la pipe mapea el valor en el objeto que le pasamos, aqui el OPCIONAL el valor de OTHER, pero recomendable</td>
+          <td>{{ estado | i18nSelect: mensajeEstado}}</td>
+        </tr>
+        <tr>
+          <td>{{mensajes}}</td>
+          <td>i18nPlural-Pipe</td>
+          <td> Se le pasa un valor (number) y la pipe mapea el valor en el objeto que le pasamos, aqui es OBLIGATORIO el uso de OTHER, para que cuando no encuentre el valor definido muestre el valor de OTHER</td>
+          <!-- Con los dos puntos le mando otro parametro para que mapee el objeto -->
+          <td>{{ mensajes | i18nPlural: mensajePlural}}</td>
+        </tr>
+        <tr>
+          <td>{{numero}}</td>
+          <td>Decimal-Pipe</td>
+          <td>Te muestra los enteros que le paso y el minimo de decimales y maximo de decimales</td>
+          <td>{{ numero | number: '3.0-0'}}</td>
+        </tr>
+        <tr>
+          <td>{{numero}}</td>
+          <td>Decimal-Pipe</td>
+          <td>Te muestra los enteros que le paso y el minimo de decimales y maximo de decimales</td>
+          <td>{{ numero | number: '3.1-2'}}</td>
+        </tr>
+        <tr>
+          <td>{{numero}}</td>
+          <td>Percent-Pipe</td>
+          <td>Multiplica por cien el valor de la variable y muestra los enteros que le paso y el minimo de decimales y maximo de decimales</td>
+          <td>{{ numero | percent: '2.2-2'}}</td>
+        </tr>
+        <tr>
+          <td>{{numero}}</td>
+          <td>Currency-Pipe</td>
+          <td>Muestra el valor de la variable como moneda</td>
+          <td>{{ numero | currency: 'EUR'}}</td>
+        </tr>
+        <tr>
+          <td>{{numero}}</td>
+          <td>Currency-Pipe</td>
+          <td>Es una combinación de las anteriores con un parámetro que indica el número de decimales permitidos.</td>
+          <!-- Aqui debajo paso 3 parametros: moneda, simbolo y decimales -->
+          <td>{{ numero | currency:'CAD':'symbol-narrow':'2.2-2'}}</td>
+        </tr>
+        <tr>
+          <td>{{fechaActual}}</td>
+          <td>Date-Pipe</td>
+          <td>Formatea la fecha, fecha completa</td>
+          <td>{{ fechaActual | date: 'full'}}</td>
+        </tr>
+        <tr>
+          <td>{{fechaActual}}</td>
+          <td>Date-Pipe - shortDate</td>
+          <td>Formatea la fecha, fecha acortada</td>
+          <td>{{ fechaActual | date: 'shortDate'}}</td>
+        </tr>
+        <tr>
+          <td>{{fechaActual}}</td>
+          <td>Date-Pipe - dd/MM/yyyy</td>
+          <td>Formatea la fecha, fecha en un formato especifico que yo quiero</td>
+          <td>{{ fechaActual | date: 'dd/MM/yyyy'}}</td>
+        </tr>
+        <tr>
+          <td>{{fechaActual}}</td>
+          <td>Date-Pipe - medium</td>
+          <td>Formatea la fecha, fecha media</td>
+          <td>{{ fechaActual | date: 'medium'}}</td>
+        </tr>
+        <tr>
+            <td>{{autor}}</td>
+            <td>slice-Pipe</td>
+            <td>Extrae una porcion de la cadena</td>
+            <td>{{ autor | slice: 0:5}}</td>
+        </tr>
+        <tr>
+            <td>{{numeros}}</td>
+            <td>slice-Pipe</td>
+            <td>Lo podemos usar en un ngFor para no recorrer el array completo, podemos probarlo generando un array de números</td>
+            <ul>
+                <li *ngFor="let numero of numeros | slice: 3:8">{{numero}}</li>
+            </ul>
+        </tr>
+        <tr>
+            <td>{{heroe}}</td>
+            <td>json-Pipe</td>
+            <td>Lo podemos usar para mostrar un objeto en formato json</td>
+            <td>{{heroe | json}}</td>
+        </tr>
+        <tr>
+            <td>{{promesa}}</td>
+            <td>Async-Pipe</td>
+            <td>Lo podemos usar para mostrar una promesa</td>
+            <td>{{promesa | async}}</td>
+        </tr>
+        <tr>
+            <td>{{promesa}}</td>
+            <td>Async-Pipe</td>
+            <td>Lo podemos usar para mostrar una promesa</td>
+            <td>{{promesa | async | json}}</td>
+        </tr>
+        <tr>
+            <td>{{nombre}}</td>
+            <td>Capitalizado-Pipe</td>
+            <td>Lo podemos usar para mostrar un nombre en formato capitalizado</td>
+            <td>{{nombre | capitalizado: true}}</td>
+        </tr>
+        <tr>
+            <td>{{nombre}}</td>
+            <td>Capitalizado-Pipe</td>
+            <td>Lo podemos usar para mostrar un nombre en formato capitalizado</td>
+            <td>{{nombre | capitalizado: false}}</td>
+        </tr>
+        <tr>
+            <td>{{clave}}</td>
+            <td>MostrarPassword-Pipe</td>
+            <td>Lo podemos usar para mostrar una contraseña</td>
+            <td>{{clave | mostrarPassword: true}}</td>
+        </tr>
+        <tr>
+            <td>{{clave}}</td>
+            <td>MostrarPassword-Pipe</td>
+            <td>Lo podemos usar para mostrar una contraseña</td>
+            <td>{{clave | mostrarPassword}}</td>
+        </tr>
+        <tr>
+            <td>VIDEO YOUTUBE</td>
+            <td>DomSeguro-Pipe</td>
+            <td>Lo podemos usar para mostrar un video de youtube</td>
+            <td><iframe width="560" height="315" [src]="videoURL | domSeguro" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></td>
+        </tr>
+      </tbody>
+    </table>
+    <hr>
+    <div class="tarjeta m-3">
+        <h1>MOSTRAR/OCULTAR CONTRASEÑA</h1>
+        <p>{{clave | mostrarPassword: mostrar}}</p>
+        <button (click)="mostrar = !mostrar">Mostrar/Ocultar</button>
+    </div>
+    <div class="tarjeta m-3">
+        <h1>DIFERENCIAS ENTRE PROMISE Y OBSERVABLE </h1>
+        <p>La principal diferencia entre Promise y Observable es que Promise es un valor que se resuelve una vez, mientras que Observable es un valor que se emite en el tiempo.</p>
+        <p>La promesa devuelve un unico valor, una vez resuelve (resolve) o rechaza (reject), no puede cambiar su valor.</p>
+        <p>El Observable puede emitir valores multiples en el tiempo, puede ser cancelado y puede emitir valores en el tiempo.</p>
+        <p>La promesa es mas simple y facil de usar, pero el Observable es mas potente y flexible.</p>
+    </div>
+    <div class="tarjeta m-3">
+        <h1>OPERADORES</h1>
+        <h2>Operadores de Promise</h2>
+        <p>Los operadores de Promise son funciones que se aplican a las promesas para transformar sus valores.</p>
+        <p>Solo tienen .then(), .catch() y .finally().</p>
+        <h2>Operadores de observables</h2>
+        <p>Los operadores son funciones que se aplican a los observables para transformar sus valores.</p>
+        <p>Existen operadores de creacion, transformacion y filtrado.</p>
+        <p>Los operadores de creacion crean observables, los operadores de transformacion transforman los valores emitidos por los observables y los operadores de filtrado filtran los valores emitidos por los observables.</p>
+        <p>Algunos ejemplos son map(), filter(), switchMap(), etc.</p>
+    </div>
+
+    <div class="tarjeta m-3">
+        <h1>Promise vs Observable</h1>
+
+        <h2>Promise</h2>
+        <p>{{ promesa | async | json }}</p>
+
+        <h2>Observable</h2>
+        <p>{{ observable | async | json }}</p>
+
+    </div>
+  </div>
+</div>
+
